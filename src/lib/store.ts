@@ -288,12 +288,18 @@ class PlayerStore {
     if (this.player) this.player.volume = next;
   }
 
+  setRate(r: number) {
+    const steps = [0.5, 0.75, 1, 1.25, 1.5, 2];
+    const next = steps.includes(r) ? r : 1;
+    this.rate.set(next);
+    if (this.player) this.player.rate = next;
+  }
+
   cycleRate() {
     const steps = [0.75, 1, 1.25, 1.5, 2];
     const i = steps.indexOf(this.rate());
     const next = steps[(i + 1) % steps.length] ?? 1;
-    this.rate.set(next);
-    if (this.player) this.player.rate = next;
+    this.setRate(next);
   }
 
   toggleFavorite(trackId: string) {
