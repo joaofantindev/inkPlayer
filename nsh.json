@@ -1,0 +1,77 @@
+{
+  "name": "InkPlayer",
+  "id": "com.inkplayer.app",
+  "version": "0.1.0",
+  "build": 1,
+  "entry": "src/App.tsx",
+  "appearance": "dark",
+  "theme": {
+    "dark": {
+      "radius": 16,
+      "background": "#0b0a10",
+      "foreground": "#f5f3ff",
+      "card": "#171421",
+      "cardForeground": "#f5f3ff",
+      "popover": "#171421",
+      "popoverForeground": "#f5f3ff",
+      "primary": "#a78bfa",
+      "primaryForeground": "#120d1f",
+      "secondary": "#211c2e",
+      "secondaryForeground": "#f5f3ff",
+      "muted": "#1a1726",
+      "mutedForeground": "#9a93ad",
+      "accent": "#2a223d",
+      "accentForeground": "#f5f3ff",
+      "destructive": "#fb7185",
+      "destructiveForeground": "#1f0a10",
+      "border": "#2b2638",
+      "input": "#2b2638",
+      "ring": "#a78bfa",
+      "chart1": "#a78bfa",
+      "chart2": "#f472b6",
+      "chart3": "#34d399",
+      "chart4": "#fbbf24",
+      "chart5": "#60a5fa"
+    },
+    "light": {
+      "radius": 16,
+      "background": "#faf8ff",
+      "foreground": "#1a1528",
+      "card": "#ffffff",
+      "cardForeground": "#1a1528",
+      "popover": "#ffffff",
+      "popoverForeground": "#1a1528",
+      "primary": "#7c3aed",
+      "primaryForeground": "#ffffff",
+      "secondary": "#f1ecf9",
+      "secondaryForeground": "#1a1528",
+      "muted": "#f3f0f8",
+      "mutedForeground": "#6b647a",
+      "accent": "#efe9fb",
+      "accentForeground": "#1a1528",
+      "destructive": "#e11d48",
+      "destructiveForeground": "#ffffff",
+      "border": "#e7e1f0",
+      "input": "#e7e1f0",
+      "ring": "#7c3aed",
+      "chart1": "#7c3aed",
+      "chart2": "#db2777",
+      "chart3": "#059669",
+      "chart4": "#d97706",
+      "chart5": "#2563eb"
+    }
+  },
+  "capabilities": {
+    "network": { "hosts": ["*"] },
+    "statusBar": true
+  },
+  "android": {
+    "permissions": [
+      "android.permission.READ_MEDIA_AUDIO",
+      "android.permission.READ_EXTERNAL_STORAGE",
+      "android.permission.FOREGROUND_SERVICE",
+      "android.permission.POST_NOTIFICATIONS"
+    ],
+    "minSdk": 26
+  }
+}
