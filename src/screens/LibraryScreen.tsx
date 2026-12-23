@@ -17,7 +17,8 @@ export function LibraryScreen() {
   };
 
   return (
-    <Scroll style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 170 }}>
+    <Scroll style={{ flex: 1 }}>
+      <View style={{ paddingBottom: 170 }}>
       <View style={{ paddingHorizontal: 20, paddingTop: 18, paddingBottom: 10 }}>
         <Text style={{ fontSize: 28, fontWeight: "800", color: "#f5f3ff" }}>Sua biblioteca</Text>
         <Text style={{ fontSize: 13, color: "#8f88a3", marginTop: 4 }}>Favoritos, recentes e playlists locais.</Text>
@@ -121,6 +122,7 @@ export function LibraryScreen() {
             </Each>
           </View>
         </If>
+      </View>
       </View>
     </Scroll>
   );

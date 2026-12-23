@@ -40,7 +40,8 @@ export function HomeScreen(props: { onOpenSearch: () => void; onOpenPlaylists: (
   const tracks = () => store.tracks().slice(0, 8);
 
   return (
-    <Scroll style={{ flex: 1 }} contentContainerStyle={{ paddingBottom: 170 }}>
+    <Scroll style={{ flex: 1 }}>
+      <View style={{ paddingBottom: 170 }}>
       <View style={{ paddingHorizontal: 20, paddingTop: 18, paddingBottom: 10 }}>
         <Text style={{ fontSize: 13, color: "#a79fba", fontWeight: "600" }}>INKPLAYER</Text>
         <Text style={{ fontSize: 32, fontWeight: "800", color: "#f5f3ff", marginTop: 4 }}>Sua música,</Text>
@@ -63,11 +64,13 @@ export function HomeScreen(props: { onOpenSearch: () => void; onOpenPlaylists: (
 
       <View style={{ marginTop: 22 }}>
         <SectionTitle title="Remix rápido" subtitle="Mude o clima da faixa na hora" />
-        <Scroll horizontal contentContainerStyle={{ paddingHorizontal: 20, flexDirection: "row" }}>
-          <QuickCard title="Slowed" subtitle="0.75x para um vibe mais suave" accent="#93c5fd" onPress={() => store.setRate(0.75)} />
-          <QuickCard title="Normal" subtitle="Velocidade original" accent="#c4b5fd" onPress={() => store.setRate(1)} />
-          <QuickCard title="Nightcore" subtitle="1.25x mais energia" accent="#f9a8d4" onPress={() => store.setRate(1.25)} />
-          <QuickCard title="Sped Up" subtitle="1.5x para remix rápido" accent="#86efac" onPress={() => store.setRate(1.5)} />
+        <Scroll horizontal>
+          <View style={{ paddingHorizontal: 20, flexDirection: "row" }}>
+            <QuickCard title="Slowed" subtitle="0.75x para um vibe mais suave" accent="#93c5fd" onPress={() => store.setRate(0.75)} />
+            <QuickCard title="Normal" subtitle="Velocidade original" accent="#c4b5fd" onPress={() => store.setRate(1)} />
+            <QuickCard title="Nightcore" subtitle="1.25x mais energia" accent="#f9a8d4" onPress={() => store.setRate(1.25)} />
+            <QuickCard title="Sped Up" subtitle="1.5x para remix rápido" accent="#86efac" onPress={() => store.setRate(1.5)} />
+          </View>
         </Scroll>
       </View>
 
@@ -93,6 +96,7 @@ export function HomeScreen(props: { onOpenSearch: () => void; onOpenPlaylists: (
             )}
           </Each>
         </View>
+      </View>
       </View>
     </Scroll>
   );

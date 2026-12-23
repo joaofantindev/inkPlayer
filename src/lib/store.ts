@@ -2,7 +2,25 @@ import { AudioPlayer, computed, effect, signal, Storage } from "nsh";
 import type { Playlist, RepeatMode, Track } from "./types";
 import { clamp, guessArtist, guessTitle, shuffle, titleFromPath } from "./format";
 
-const storage = new Storage("inkplayer");
+function createStorage(name: string) {
+  try {
+    const AnyStorage: any = Storage as any;
+    if (typeof AnyStorage === "function") {
+      // Some runtimes expose Storage as constructor, others as factory.
+      try { return new AnyStorage(name); } catch { return AnyStorage(name); }
+    }
+    if (AnyStorage && typeof AnyStorage.open === "function") return AnyStorage.open(name);
+  } catch {}
+  // Fallback (web/local dev): in-memory/no-op storage.
+  const mem = new Map<string, string>();
+  return {
+    get(key: string) { return mem.has(key) ? (mem.get(key) as string) : null; },
+    set(key: string, value: string) { mem.set(key, value); },
+    remove(key: string) { mem.delete(key); },
+  } as { get(key: string): string | null; set(key: string, value: string): void; remove?(key: string): void };
+}
+
+const storage = createStorage("inkplayer");
 const PLAYLISTS_KEY = "playlists";
 const FAVORITES_KEY = "favorites";
 const RECENTS_KEY = "recents";

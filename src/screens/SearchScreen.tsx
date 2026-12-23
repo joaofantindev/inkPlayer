@@ -24,7 +24,8 @@ export function SearchScreen() {
         </View>
       </View>
 
-      <Scroll style={{ flex: 1 }} contentContainerStyle={{ paddingHorizontal: 8, paddingBottom: 170 }}>
+      <Scroll style={{ flex: 1 }}>
+        <View style={{ paddingHorizontal: 8, paddingBottom: 170 }}>
         <If when={results().length > 0} else={
           <View style={{ padding: 28, alignItems: "center", gap: 10 }}>
             <Text style={{ fontSize: 28, color: "#6f6782" }}>{icons.search}</Text>
@@ -40,6 +41,7 @@ export function SearchScreen() {
             )}
           </Each>
         </If>
+        </View>
       </Scroll>
     </View>
   );
