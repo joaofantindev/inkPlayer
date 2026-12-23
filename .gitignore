@@ -1,4 +1,6 @@
+*.apk
+dist/
+.DS_Store
+node_modules/
 .nsh/
 target/
-node_modules/
-.DS_Store
