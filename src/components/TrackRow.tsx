@@ -12,33 +12,37 @@ export function TrackRow(props: { track: Track; index?: number; onPress: () => v
   return (
     <View
       onPress={props.onPress}
-      class="flex-row items-center gap-3 px-3 active:opacity-80"
+      activeStyle={{ transform: [{ translateY: 2 }], borderBottomWidth: 2, marginTop: 2, opacity: 1 }}
+      class="flex-row items-center gap-3 px-3"
       style={{
         marginHorizontal: 8,
-        marginBottom: 8,
+        marginBottom: 10,
         paddingVertical: props.compact ? 10 : 12,
-        backgroundColor: active() ? "#18251d" : "#141916",
-        borderRadius: 20,
-        borderWidth: 1,
-        borderColor: active() ? "#6ef28f55" : "#252e29",
-        shadowColor: active() ? "#7dff9a" : "#000000",
-        shadowOpacity: active() ? 0.12 : 0.18,
-        shadowRadius: 10,
-        shadowOffsetY: 5,
+        backgroundColor: active() ? "#18261b" : "#191d1b",
+        borderRadius: 18,
+        borderWidth: 2,
+        borderColor: active() ? theme.green : "#313a36",
+        borderBottomWidth: 5,
+        borderBottomColor: active() ? theme.greenDark : "#0f1211",
+        transitionProperty: "all",
+        transitionDuration: 140,
+        transitionTimingFunction: "ease-out",
       }}
     >
       <View
         class="items-center justify-center"
         style={{
-          width: 46,
-          height: 46,
-          borderRadius: 16,
-          backgroundColor: active() ? "#1f3a2a" : "#1b211e",
-          borderWidth: 1,
-          borderColor: active() ? "#7dff9a66" : "#303a35",
+          width: 48,
+          height: 48,
+          borderRadius: 14,
+          backgroundColor: active() ? theme.green : "#252b29",
+          borderWidth: 2,
+          borderColor: active() ? theme.greenDark : "#3a4440",
+          borderBottomWidth: 4,
+          borderBottomColor: active() ? theme.greenDeep : "#141817",
         }}
       >
-        <Text style={{ fontSize: 17, color: active() ? theme.green : "#cfd8d3", fontWeight: "700" }}>
+        <Text style={{ fontSize: 17, color: active() ? "#10210a" : "#eef4f1", fontWeight: "900" }}>
           {active() && store.playing() ? icons.music : (props.index != null ? String(props.index + 1) : icons.music)}
         </Text>
       </View>
@@ -47,8 +51,8 @@ export function TrackRow(props: { track: Track; index?: number; onPress: () => v
         <Text
           style={{
             fontSize: 15,
-            fontWeight: active() ? "800" : "700",
-            color: active() ? "#ecfff2" : theme.text,
+            fontWeight: "900",
+            color: active() ? "#f3fff5" : theme.text,
             numberOfLines: 1,
           }}
         >
@@ -62,15 +66,16 @@ export function TrackRow(props: { track: Track; index?: number; onPress: () => v
       <View class="items-end gap-1">
         <View
           onPress={() => store.toggleFavorite(props.track.id)}
-          class="items-center justify-center active:opacity-70"
-          style={{ width: 30, height: 30, borderRadius: 15, backgroundColor: fav() ? "#2a1a20" : "#1a201d", borderWidth: 1, borderColor: fav() ? "#ff8fa055" : "#2e3833" }}
+          activeStyle={{ transform: [{ scale: 0.92 }] }}
+          class="items-center justify-center"
+          style={{ width: 32, height: 32, borderRadius: 10, backgroundColor: fav() ? "#3a1d24" : "#232928", borderWidth: 2, borderColor: fav() ? "#ff8fa0" : "#394340" }}
         >
-          <Text style={{ fontSize: 14, color: fav() ? "#ff8fb0" : "#7e8a84" }}>
+          <Text style={{ fontSize: 14, color: fav() ? "#ff9aaa" : "#8a9690", fontWeight: "900" }}>
             {fav() ? icons.heart : icons.heartOutline}
           </Text>
         </View>
         <If when={props.track.duration != null}>
-          <Text style={{ fontSize: 11, color: "#7f8a84" }}>{formatTime(props.track.duration || 0)}</Text>
+          <Text style={{ fontSize: 11, color: "#85918b", fontWeight: "700" }}>{formatTime(props.track.duration || 0)}</Text>
         </If>
       </View>
     </View>

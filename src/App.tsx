@@ -12,21 +12,27 @@ type Tab = "home" | "search" | "library";
 
 function TabButton(props: { active: boolean; label: string; icon: string; onPress: () => void }) {
   return (
-    <View onPress={props.onPress} class="items-center justify-center gap-1 active:opacity-75" style={{ flex: 1, paddingVertical: 8 }}>
-      <View
-        class="items-center justify-center"
-        style={{
-          width: 44,
-          height: 34,
-          borderRadius: 17,
-          backgroundColor: props.active ? "#1f3528" : "transparent",
-          borderWidth: 1,
-          borderColor: props.active ? "#6ef28f66" : "transparent",
-        }}
-      >
-        <Text style={{ fontSize: 18, color: props.active ? theme.green : "#7f8a84" }}>{props.icon}</Text>
-      </View>
-      <Text style={{ fontSize: 11, fontWeight: props.active ? "800" : "600", color: props.active ? "#eafff0" : "#7f8a84" }}>
+    <View
+      onPress={props.onPress}
+      activeStyle={{ transform: [{ translateY: 2 }], borderBottomWidth: 2, marginTop: 2, opacity: 1 }}
+      class="items-center justify-center gap-1"
+      style={{
+        flex: 1,
+        paddingVertical: 8,
+        marginHorizontal: 4,
+        borderRadius: 16,
+        backgroundColor: props.active ? "#1b2d22" : "transparent",
+        borderWidth: 2,
+        borderColor: props.active ? "#4f8f63" : "transparent",
+        borderBottomWidth: props.active ? 4 : 0,
+        borderBottomColor: props.active ? "#2f6a43" : "transparent",
+        transitionProperty: "all",
+        transitionDuration: 160,
+        transitionTimingFunction: "ease-out",
+      }}
+    >
+      <Text style={{ fontSize: 18, color: props.active ? theme.green : "#7f8d86", fontWeight: "900" }}>{props.icon}</Text>
+      <Text style={{ fontSize: 11, fontWeight: "900", color: props.active ? "#ecfff1" : "#7f8d86" }}>
         {props.label}
       </Text>
     </View>
@@ -61,22 +67,19 @@ function App() {
           bottom: 10,
           paddingBottom: 8,
           paddingTop: 8,
-          paddingHorizontal: 10,
-          backgroundColor: "#141a17f2",
-          borderWidth: 1,
-          borderColor: "#2f3a35",
-          borderRadius: 28,
+          paddingHorizontal: 8,
+          backgroundColor: "#181d1b",
+          borderWidth: 2,
+          borderColor: "#36413d",
+          borderBottomWidth: 6,
+          borderBottomColor: "#0b0e0d",
+          borderRadius: 24,
           flexDirection: "row",
-          shadowColor: "#000000",
-          shadowOpacity: 0.35,
-          shadowRadius: 18,
-          shadowOffsetY: 10,
         }}
       >
-        <View style={{ position: "absolute", left: 18, right: 18, top: 2, height: 10, borderRadius: 999, backgroundColor: "#ffffff10" }} />
-        <TabButton active={tab() === "home"} label="Início" icon={icons.home} onPress={() => tab.set("home")} />
-        <TabButton active={tab() === "search"} label="Buscar" icon={icons.search} onPress={() => tab.set("search")} />
-        <TabButton active={tab() === "library"} label="Biblioteca" icon={icons.playlist} onPress={() => tab.set("library")} />
+        <TabButton active={tab() === "home"} label="INÍCIO" icon={icons.home} onPress={() => tab.set("home")} />
+        <TabButton active={tab() === "search"} label="BUSCAR" icon={icons.search} onPress={() => tab.set("search")} />
+        <TabButton active={tab() === "library"} label="BIBLIOTECA" icon={icons.playlist} onPress={() => tab.set("library")} />
       </View>
 
       <Dialog open={showPlayer()} onClose={() => showPlayer.set(false)} presentation="fullScreen">
