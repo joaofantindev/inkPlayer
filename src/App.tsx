@@ -62,19 +62,20 @@ function App() {
       <View
         style={{
           position: "absolute",
-          left: 12,
-          right: 12,
-          bottom: 10,
-          paddingBottom: 8,
-          paddingTop: 8,
-          paddingHorizontal: 8,
+          left: 14,
+          right: 14,
+          bottom: 14,
+          paddingBottom: 10,
+          paddingTop: 10,
+          paddingHorizontal: 10,
           backgroundColor: "#181d1b",
           borderWidth: 2,
           borderColor: "#36413d",
           borderBottomWidth: 6,
           borderBottomColor: "#0b0e0d",
-          borderRadius: 24,
+          borderRadius: 26,
           flexDirection: "row",
+          gap: 6,
         }}
       >
         <TabButton active={tab() === "home"} label="INÍCIO" icon={icons.home} onPress={() => tab.set("home")} />

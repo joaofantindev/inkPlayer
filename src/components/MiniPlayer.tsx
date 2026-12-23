@@ -12,8 +12,8 @@ function MiniBtn(props: { icon: string; onPress: () => void; main?: boolean; pla
       activeStyle={{ transform: [{ translateY: 3 }], borderBottomWidth: 2, marginTop: 3 }}
       class="items-center justify-center"
       style={{
-        width: main ? 50 : 40,
-        height: main ? 50 : 40,
+        width: main ? 52 : 42,
+        height: main ? 52 : 42,
         borderRadius: main ? 16 : 12,
         backgroundColor: main ? theme.green : "#232928",
         borderWidth: 2,
@@ -45,11 +45,11 @@ export function MiniPlayer(props: { onOpen: () => void }) {
         <View
           style={{
             position: "absolute",
-            left: 12,
-            right: 12,
-            bottom: 96,
+            left: 14,
+            right: 14,
+            bottom: 104,
             backgroundColor: "#181d1b",
-            borderRadius: 22,
+            borderRadius: 24,
             borderWidth: 2,
             borderColor: "#36413d",
             borderBottomWidth: 6,
@@ -60,19 +60,19 @@ export function MiniPlayer(props: { onOpen: () => void }) {
           <View style={{ height: 6, backgroundColor: "#252c29" }}>
             <View style={{ height: 6, width: `${progress() * 100}%`, backgroundColor: theme.green, transitionProperty: "all", transitionDuration: 250 }} />
           </View>
-          <View class="flex-row items-center gap-3 px-3 py-3">
+          <View class="flex-row items-center gap-4 px-4 py-4">
             <View
               onPress={props.onOpen}
               activeStyle={{ transform: [{ translateY: 2 }], borderBottomWidth: 2, marginTop: 2 }}
               class="items-center justify-center"
-              style={{ width: 50, height: 50, borderRadius: 16, backgroundColor: "#223029", borderWidth: 2, borderColor: "#4a6a58", borderBottomWidth: 4, borderBottomColor: "#16211b" }}
+              style={{ width: 52, height: 52, borderRadius: 16, backgroundColor: "#223029", borderWidth: 2, borderColor: "#4a6a58", borderBottomWidth: 4, borderBottomColor: "#16211b" }}
             >
               <Text style={{ fontSize: 20, color: theme.green, fontWeight: "900" }}>{icons.music}</Text>
             </View>
 
             <View onPress={props.onOpen} class="flex-1" style={{ minWidth: 0 }}>
               <Text style={{ fontSize: 14, fontWeight: "900", color: theme.text, numberOfLines: 1 }}>{t().title}</Text>
-              <Text style={{ fontSize: 11, color: theme.muted, numberOfLines: 1, marginTop: 3, fontWeight: "700" }}>
+              <Text style={{ fontSize: 11, color: theme.muted, numberOfLines: 1, marginTop: 5, fontWeight: "700" }}>
                 {t().artist} · {formatTime(store.currentTime())}
               </Text>
             </View>

@@ -24,6 +24,8 @@ const storage = createStorage("inkplayer");
 const PLAYLISTS_KEY = "playlists";
 const FAVORITES_KEY = "favorites";
 const RECENTS_KEY = "recents";
+const LYRICS_KEY = "lyrics";
+const EQ_KEY = "eq";
 
 // Demo tracks (royalty-free sample URLs) so the app is usable before device media scanning is wired.
 const DEMO_TRACKS: Track[] = [
@@ -75,6 +77,9 @@ function uid(prefix: string) {
   return `${prefix}-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
+const MUSIC_PATH_KEY = "music_path";
+export const DEFAULT_MUSIC_PATH = "/storage/emulated/0/snaptube/download/Snaptube Audio";
+
 class PlayerStore {
   tracks = signal<Track[]>(DEMO_TRACKS);
   queue = signal<Track[]>(DEMO_TRACKS);
@@ -90,7 +95,10 @@ class PlayerStore {
   playlists = signal<Playlist[]>(loadJSON<Playlist[]>(PLAYLISTS_KEY, []));
   favorites = signal<string[]>(loadJSON<string[]>(FAVORITES_KEY, []));
   recents = signal<string[]>(loadJSON<string[]>(RECENTS_KEY, []));
-  scanStatus = signal<string>("Mostrando faixas de demonstração. A leitura da biblioteca local entra na integração nativa do dispositivo.");
+  musicPath = signal<string>(loadJSON<string>(MUSIC_PATH_KEY, DEFAULT_MUSIC_PATH));
+  scanStatus = signal<string>(`Pasta padrão: ${loadJSON<string>(MUSIC_PATH_KEY, DEFAULT_MUSIC_PATH)}. Toque em "Escanear" para mapear músicas.`);
+  lyricsMap = signal<Record<string, string>>(loadJSON<Record<string,string>>(LYRICS_KEY, {}));
+  eq = signal<{ bass: number; mid: number; treble: number; preset: string }>(loadJSON(EQ_KEY, { bass: 50, mid: 50, treble: 50, preset: "Flat" }));
 
   private player: AudioPlayer | null = null;
   private playerUri: string | null = null;
@@ -124,6 +132,9 @@ class PlayerStore {
     effect(() => saveJSON(PLAYLISTS_KEY, this.playlists()));
     effect(() => saveJSON(FAVORITES_KEY, this.favorites()));
     effect(() => saveJSON(RECENTS_KEY, this.recents()));
+    effect(() => saveJSON(MUSIC_PATH_KEY, this.musicPath()));
+    effect(() => saveJSON(LYRICS_KEY, this.lyricsMap()));
+    effect(() => saveJSON(EQ_KEY, this.eq()));
   }
 
   private disposePlayer() {
@@ -319,6 +330,31 @@ class PlayerStore {
     this.setRate(next);
   }
 
+  getLyrics(trackId: string) {
+    return this.lyricsMap()[trackId] ?? "";
+  }
+
+  setLyrics(trackId: string, text: string) {
+    this.lyricsMap.set({ ...this.lyricsMap(), [trackId]: text });
+  }
+
+  setEq(part: "bass" | "mid" | "treble", value: number) {
+    const v = Math.max(0, Math.min(100, Math.round(value)));
+    this.eq.set({ ...this.eq(), [part]: v, preset: "Custom" });
+  }
+
+  applyEqPreset(preset: string) {
+    const presets: Record<string, { bass: number; mid: number; treble: number }> = {
+      Flat: { bass: 50, mid: 50, treble: 50 },
+      Bass: { bass: 80, mid: 50, treble: 45 },
+      Pop: { bass: 60, mid: 55, treble: 70 },
+      Rock: { bass: 75, mid: 45, treble: 70 },
+      Vocal: { bass: 40, mid: 70, treble: 60 },
+    };
+    const p = presets[preset] ?? presets.Flat;
+    this.eq.set({ ...p, preset });
+  }
+
   toggleFavorite(trackId: string) {
     const fav = new Set(this.favorites());
     if (fav.has(trackId)) fav.delete(trackId);
@@ -354,10 +390,54 @@ class PlayerStore {
     this.playlists.set(this.playlists().filter((p) => p.id !== playlistId));
   }
 
-  // Placeholder for real device integration (Android MediaStore / file scan).
-  // NSH apps can wire this through a native module or host capability.
+  setMusicPath(path: string) {
+    const clean = path.trim();
+    if (!clean) return;
+    this.musicPath.set(clean);
+    this.scanStatus.set(`Pasta selecionada: ${clean}`);
+  }
+
+  // Attempts native/device bridge first; falls back to manual import guidance.
   async scanLocalLibrary() {
-    this.scanStatus.set("Busca local: conecte um módulo nativo (MediaStore/arquivos) para listar músicas do dispositivo. Por enquanto, use as faixas de demonstração.");
+    const path = this.musicPath().trim() || DEFAULT_MUSIC_PATH;
+    this.musicPath.set(path);
+    this.scanStatus.set(`Escaneando: ${path} ...`);
+    try {
+      const g: any = globalThis as any;
+      const bridge = g.InkPlayer?.scanMusic || g.__inkplayerScanMusic || g.nsh?.media?.scanMusic;
+      if (typeof bridge === "function") {
+        const result = await bridge(path);
+        const items: any[] = Array.isArray(result) ? result : (result?.tracks ?? result?.files ?? []);
+        const tracks: Track[] = items.map((it: any, i: number) => {
+          if (typeof it === "string") {
+            const base = titleFromPath(it);
+            return { id: uid("local"), title: guessTitle(base), artist: guessArtist(base), album: "Snaptube Audio", uri: it.startsWith("file:") ? it : `file://${it}`, source: "local" as const };
+          }
+          const uri = String(it.uri || it.path || it.url || "");
+          const base = it.title || titleFromPath(uri || `faixa-${i+1}`);
+          return {
+            id: String(it.id || uid("local")),
+            title: it.title || guessTitle(base),
+            artist: it.artist || guessArtist(base) || "Artista desconhecido",
+            album: it.album || "Snaptube Audio",
+            duration: typeof it.duration === "number" ? it.duration : undefined,
+            uri: uri.startsWith("file:") || uri.startsWith("http") ? uri : `file://${uri}`,
+            source: "local" as const,
+          };
+        }).filter((t: Track) => !!t.uri && t.uri !== "file://");
+        if (tracks.length) {
+          this.setTracks(tracks);
+          this.scanStatus.set(`${tracks.length} músicas encontradas em ${path}`);
+          return;
+        }
+        this.scanStatus.set(`Nenhuma música encontrada em ${path}. Verifique a permissão de armazenamento.`);
+        return;
+      }
+    } catch (e: any) {
+      this.scanStatus.set(`Falha ao escanear: ${e?.message ?? String(e)}`);
+      return;
+    }
+    this.scanStatus.set(`Pasta configurada: ${path}. A leitura automática depende da ponte nativa do Android. Você pode colar caminhos/arquivos manualmente em "Importar caminhos".`);
   }
 
   // Allows future native integration to inject real tracks.
@@ -371,18 +451,25 @@ class PlayerStore {
   }
 
   importFromPaths(paths: string[]) {
-    const tracks: Track[] = paths.map((p) => {
+    const cleaned = paths.map((p) => p.trim()).filter(Boolean);
+    const tracks: Track[] = cleaned.map((p) => {
       const base = titleFromPath(p);
+      const uri = p.startsWith("file:") || p.startsWith("http") || p.startsWith("content:") ? p : `file://${p}`;
       return {
         id: uid("local"),
         title: guessTitle(base),
         artist: guessArtist(base),
-        album: "Downloads",
-        uri: p.startsWith("file:") ? p : `file://${p}`,
-        source: "local",
+        album: "Snaptube Audio",
+        uri,
+        source: "local" as const,
       };
     });
-    this.setTracks([...tracks, ...this.tracks()]);
+    if (!tracks.length) {
+      this.scanStatus.set("Nenhum caminho válido informado.");
+      return;
+    }
+    this.setTracks([...tracks, ...this.tracks().filter((t) => t.source === "demo")]);
+    this.scanStatus.set(`${tracks.length} faixas importadas manualmente.`);
   }
 }
 

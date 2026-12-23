@@ -13,11 +13,11 @@ export function TrackRow(props: { track: Track; index?: number; onPress: () => v
     <View
       onPress={props.onPress}
       activeStyle={{ transform: [{ translateY: 2 }], borderBottomWidth: 2, marginTop: 2, opacity: 1 }}
-      class="flex-row items-center gap-3 px-3"
+      class="flex-row items-center gap-4 px-4"
       style={{
-        marginHorizontal: 8,
-        marginBottom: 10,
-        paddingVertical: props.compact ? 10 : 12,
+        marginHorizontal: 4,
+        marginBottom: 12,
+        paddingVertical: props.compact ? 12 : 14,
         backgroundColor: active() ? "#18261b" : "#191d1b",
         borderRadius: 18,
         borderWidth: 2,
@@ -32,8 +32,8 @@ export function TrackRow(props: { track: Track; index?: number; onPress: () => v
       <View
         class="items-center justify-center"
         style={{
-          width: 48,
-          height: 48,
+          width: 50,
+          height: 50,
           borderRadius: 14,
           backgroundColor: active() ? theme.green : "#252b29",
           borderWidth: 2,
@@ -58,17 +58,17 @@ export function TrackRow(props: { track: Track; index?: number; onPress: () => v
         >
           {props.track.title}
         </Text>
-        <Text style={{ fontSize: 12, color: theme.muted, marginTop: 3, numberOfLines: 1 }}>
+        <Text style={{ fontSize: 12, color: theme.muted, marginTop: 5, numberOfLines: 1, fontWeight: "600" }}>
           {props.track.artist} · {props.track.album}
         </Text>
       </View>
 
-      <View class="items-end gap-1">
+      <View class="items-end gap-2">
         <View
           onPress={() => store.toggleFavorite(props.track.id)}
           activeStyle={{ transform: [{ scale: 0.92 }] }}
           class="items-center justify-center"
-          style={{ width: 32, height: 32, borderRadius: 10, backgroundColor: fav() ? "#3a1d24" : "#232928", borderWidth: 2, borderColor: fav() ? "#ff8fa0" : "#394340" }}
+          style={{ width: 34, height: 34, borderRadius: 10, backgroundColor: fav() ? "#3a1d24" : "#232928", borderWidth: 2, borderColor: fav() ? "#ff8fa0" : "#394340" }}
         >
           <Text style={{ fontSize: 14, color: fav() ? "#ff9aaa" : "#8a9690", fontWeight: "900" }}>
             {fav() ? icons.heart : icons.heartOutline}
