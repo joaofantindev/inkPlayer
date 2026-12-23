@@ -1,4 +1,4 @@
-import { AudioPlayer, computed, effect, onCleanup, signal, Storage } from "nsh";
+import { AudioPlayer, computed, effect, signal, Storage } from "nsh";
 import type { Playlist, RepeatMode, Track } from "./types";
 import { clamp, guessArtist, guessTitle, shuffle, titleFromPath } from "./format";
 
@@ -106,7 +106,6 @@ class PlayerStore {
     effect(() => saveJSON(PLAYLISTS_KEY, this.playlists()));
     effect(() => saveJSON(FAVORITES_KEY, this.favorites()));
     effect(() => saveJSON(RECENTS_KEY, this.recents()));
-    onCleanup(() => this.disposePlayer());
   }
 
   private disposePlayer() {
